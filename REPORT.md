@@ -43,8 +43,22 @@ re-bundle + submit.
 - Program: stdlib only, hormati MAKEFUN_OUTPUT_DIR, open("wb") + chmod 0644.
 - Determinisme 2x: sha256 entry.txt
   `01a520e02f31d46a280377b84f9cb5cab11822f31b379199bc29ce92d191639d` (identik).
-- Kit check lokal: lihat bagian di bawah.
+- Kit check lokal (tanpa transcripts — parent yang bundle):
+  `node cli/makefun.mjs check --kit . --repo <dir>` (kit CLI sha256 terverifikasi
+  cocok dengan kit.json; kit lengkap diekstrak dari kit.tar.gz lokal yang
+  disediakan koordinator, bukan re-download):
+  - PASS: competition_open, snapshot (5 files, 9.318 bytes), license_osi (MIT),
+    entrypoint (main.py, python3.13).
+  - FAIL (expected): transcripts_present — tidak ada transcripts; parent bundle.
+  - SKIP: 14 checks transcript (tanpa sesi, tidak ada yang dicek).
+  - At submission (dicek saat submit): repo_public (repo sudah public),
+    repo_owner (owner GitHub = karmilanerila, login tertaut),
+    repo_created_after_open (repo dibuat 9 Des, setelah opening 8 Des 06:49:31Z),
+    commit_in_repo (commit sudah push), duplicate_snapshot.
+  - Hasil: "4 passed, 1 failed, 14 skipped, 5 checked at submission".
 
 ## Repo
 - Lokal: ~/workspace/makefun/agentquest-growth-v2
-- GitHub: karmilanerila/agentquest-growth-v2 (commit + push, About diverifikasi)
+- GitHub: karmilanerila/agentquest-growth-v2 (commit + push, About diverifikasi:
+  homepage https://make.fun/c/u-zainu-mutaqin-one-sentence-to-grow-agentquest-213d9750,
+  topic makefun, public, default branch main)
